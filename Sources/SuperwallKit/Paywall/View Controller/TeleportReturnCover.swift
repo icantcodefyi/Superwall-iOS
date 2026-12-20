@@ -203,7 +203,7 @@ final class TeleportReturnCover: NSObject {
 
     let id = UUID()
     pendingOpen = (id, open)
-    webView.callAsyncJavaScript(
+    webView.swCallAsyncJavaScript(
       Self.showWaitingScreenScript,
       arguments: [:],
       in: nil,
@@ -451,7 +451,7 @@ final class TeleportReturnCover: NSObject {
     let id = UUID()
     uncovering = id
     if let webView {
-      webView.callAsyncJavaScript(
+      webView.swCallAsyncJavaScript(
         Self.returnScript,
         arguments: ["reason": returnReason ?? ""],
         in: nil,
@@ -488,7 +488,7 @@ private extension TeleportReturnCover {
     guard let webView else {
       return
     }
-    webView.callAsyncJavaScript(
+    webView.swCallAsyncJavaScript(
       Self.returnScript,
       arguments: ["reason": returnReason ?? ""],
       in: nil,
